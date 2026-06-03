@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Spreadsheet</title>
+        <link rel="stylesheet" href="./src/style.css" />
+    </head>
+    <body>
+        <div id="app">
+            <!-- Toolbar: chrome is DOM, the grid below is canvas (mirrors the shape of
+                 a real online spreadsheet: DOM chrome + canvas cell surface). -->
+            <div id="toolbar" role="toolbar">
+                <button id="btn-sort-col" type="button">Sort column</button>
+                <button id="btn-filter-col" type="button">Filter &gt; 500</button>
+                <button id="btn-freeze" type="button">Freeze panes</button>
+                <span id="status" aria-live="polite"></span>
+            </div>
+
+            <!-- Formula bar: name box (A1 address) + the floating cell editor input. -->
+            <div id="formula-bar-row">
+                <input id="name-box" type="text" autocomplete="off" spellcheck="false" aria-label="Cell address" />
+                <span id="formula-bar-fx">fx</span>
+                <input id="formula-bar" type="text" autocomplete="off" spellcheck="false" aria-label="Formula or value" />
+            </div>
+
+            <!-- The grid surface. All cells are painted here; no per-cell DOM. -->
+            <div id="grid-container">
+                <canvas id="grid-canvas"></canvas>
+            </div>
+        </div>
+
+        <script type="module" src="./src/app/main.js"></script>
+    </body>
+</html>
